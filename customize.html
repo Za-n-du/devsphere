@@ -64,7 +64,14 @@
 <div style="display: flex; flex-direction: column; gap: 5px"><label for="e" style="font-size: 17px; font-weight: 600">Email</label><input id="e" name="email" type="email" required autocomplete="email" style="font: inherit; box-sizing: border-box; width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid #7B858A; border-radius: 6px; background: #FFFFFF; color: #1D2225"></div>
 <button type="submit" style="font: inherit; font-weight: 600; min-height: 50px; border: 0; border-radius: 6px; background: #1E5C43; color: #FFFFFF; cursor: pointer">Request this developer</button>
 <p style="margin: 0; font-size: 16px; color: #535C62">Asking is free. You pay only after you approve the quote.</p></form></div>
-<div data-sent hidden><p role="status" style="margin: 0; padding: 18px; border-radius: 8px; background: #E4EEE9; font-weight: 600">Your email is ready. Press send in your email app, and we will reply with a match and a quote.</p></div>
+<div data-sent hidden>
+<div role="status" style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 22px; line-height: 1.25">Your message is ready</h2>
+<p style="margin: 0">Send it from your email app. If the app did not open, copy the message and email it to <a href="mailto:sandarulakshitha87@gmail.com" style="overflow-wrap: anywhere">sandarulakshitha87@gmail.com</a>.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a data-open href="mailto:sandarulakshitha87@gmail.com" class="action main">Open email app</a><button type="button" data-copy class="action">Copy message</button></div>
+<button type="button" data-again class="plain">Edit the message</button>
+</div>
+</div>
 </div>
 </aside>
 </div>

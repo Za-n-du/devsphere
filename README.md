@@ -27,6 +27,6 @@ Scripts are in `assets/js`, shared styles in `assets/css/site.css` and images in
 
 ## Before launch
 
-- The forms open the visitor's email app. Connect a form service or a server to receive messages directly.
+- The forms open the visitor's email app, or let them copy the message. Connect a form service or a server to receive messages directly.
 - Add the other developers' names, photos and profiles in `agents.html`.
 - Replace the drawn project pictures with screenshots, and get each client's permission to show their name.

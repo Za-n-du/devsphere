@@ -9,5 +9,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .choice[aria-pressed="true"]{border-color:#1E5C43;background:#1E5C43;color:#FFFFFF}
 .chip{font:inherit;font-weight:600;min-height:46px;padding:8px 18px;border-radius:6px}
 .tag{font:inherit;font-size:16px;min-height:36px;padding:4px 12px;border:0;border-radius:4px;background:#E4EEE9;color:#17452F;cursor:pointer}
+.action{box-sizing:border-box;font:inherit;font-weight:600;min-height:46px;padding:9px 18px;border:1px solid #1E5C43;border-radius:6px;background:#FFFFFF;color:#1E5C43;text-decoration:none;cursor:pointer}
+.action.main,.action.main:hover{background:#1E5C43;color:#FFFFFF}
+.plain{font:inherit;font-weight:600;min-height:44px;padding:0;border:0;background:none;color:#1E5C43;text-decoration:underline;cursor:pointer}
 .skill-row{display:flex;flex-wrap:wrap;gap:10px}
 .skill-title{margin:0 0 10px;font-size:18px;font-weight:600}
