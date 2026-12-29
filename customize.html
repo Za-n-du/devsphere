@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customize a developer | DevSphere</title>
+<meta name="description" content="Choose the work and skills you need and we will match a developer.">
+<link rel="icon" type="image/png" href="assets/img/mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/customize.js" defer></script>
+<script src="assets/js/forms.js" defer></script>
+</head>
+<body>
+<div style="font-family: 'Source Sans 3', system-ui, sans-serif; color: #1D2225; background: #FFFFFF; font-size: 18px; line-height: 1.5">
+
+<header style="background: #1A1E21">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 32px">
+<a href="index.html" aria-label="DevSphere home" style="display: flex; align-items: center; gap: 12px; padding-bottom: 13px; text-decoration: none"><img src="assets/img/mark.png" alt="" style="width: 48px; height: 45px"><span style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: -0.02em; color: #FFFFFF">Dev<span style="color: #27DCFF">Sphere</span></span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 4px; font-size: 17px; font-weight: 600">
+<a href="index.html" style="color: #D5DADC; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent">Home</a>
+<a href="agents.html" style="color: #D5DADC; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent">Developer Agents</a>
+<a href="customize.html" aria-current="page" style="color: #FFFFFF; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid #8CCBAB; border-radius: 6px 6px 0 0; background: #23282C">Customize</a>
+<a href="work.html" style="color: #D5DADC; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent">Our Work</a>
+<a href="contact.html" style="color: #D5DADC; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent">Contact</a>
+</nav>
+</div>
+</header>
+
+<section style="background: #23282C; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 56px 32px 60px">
+<h1 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.1; letter-spacing: -0.025em">Customize your developer</h1>
+<p style="margin: 14px 0 0; max-width: 36em; font-size: 20px; color: #D5DADC">Choose the work and the skills. Your developer takes shape as you go, and we match the result to a real person.</p>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 56px 32px 88px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 64px">
+<main style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 48px">
+<section><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 26px">1. What work do you need?</h2><p style="margin: 6px 0 18px; color: #535C62">Choose as many as you like.</p>
+<div id="jobs" role="group" aria-label="Work" style="display: flex; flex-wrap: wrap; gap: 10px"></div>
+</section>
+<section><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 26px">2. Which skills?</h2><p style="margin: 6px 0 18px; color: #535C62">We suggest a few for each kind of work. Add or remove any.</p>
+<p id="no-work" hidden style="margin: 0; padding: 20px; background: #F4F6F5; border-radius: 8px">Choose some work above to see its skills.</p>
+<div id="skill-groups" style="display: flex; flex-direction: column; gap: 22px"></div>
+<form id="add-skill" style="margin-top: 24px; max-width: 440px"><label for="other" style="display: block; padding-bottom: 5px; font-weight: 600">Another skill</label><div style="display: flex; gap: 10px"><input id="other" name="other" type="text" maxlength="40" style="font: inherit; box-sizing: border-box; width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid #7B858A; border-radius: 6px; background: #FFFFFF; color: #1D2225; flex: 1 1 0; min-width: 0"><button type="submit" style="font: inherit; font-weight: 600; min-height: 48px; padding: 8px 20px; border: 1px solid #1E5C43; border-radius: 6px; background: #FFFFFF; color: #1E5C43; cursor: pointer">Add</button></div></form>
+</section>
+<section><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 26px; padding-bottom: 18px">3. How much experience?</h2>
+<div id="levels" role="group" aria-label="Experience" style="display: flex; flex-wrap: wrap; gap: 10px"></div>
+</section>
+<section><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 26px; padding-bottom: 18px">4. How long for?</h2>
+<div id="times" role="group" aria-label="Time" style="display: flex; flex-wrap: wrap; gap: 10px"></div>
+</section>
+</main>
+
+<aside aria-label="Your developer" style="flex: 1 1 360px; min-width: 0; box-sizing: border-box; border-radius: 10px; overflow: hidden; border: 1px solid #DADFDD; box-shadow: 0 8px 24px rgba(26, 30, 33, 0.08)">
+<div style="background: #23282C; color: #FFFFFF; padding: 26px 28px"><p style="margin: 0; color: #8CCBAB; font-weight: 600">Your developer</p><h2 style="font-family: 'Montserrat', sans-serif; margin: 6px 0 0; font-weight: 700; font-size: 24px; line-height: 1.25" id="role"></h2><p style="margin: 8px 0 0; color: #D5DADC" id="terms"></p></div>
+<div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 20px">
+<div><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 600" id="skill-count"></h3><div id="picked" style="display: flex; flex-wrap: wrap; gap: 6px"></div></div>
+<div id="match" style="border-top: 1px solid #DADFDD; padding-top: 20px; display: flex; gap: 16px; align-items: center"><img src="assets/img/sandaru.jpg" alt="Portrait of W.A. Sandaru Lakshitha" style="display: block; flex: none; width: 72px; height: 72px; border-radius: 8px; object-fit: cover"><div><p style="margin: 0; font-weight: 600">W.A. Sandaru Lakshitha</p><p style="margin: 0; color: #535C62" id="match-text"></p><a href="profile.html" style="font-weight: 600; display: inline-block; padding: 4px 0">View profile</a></div></div>
+<p id="no-match" hidden style="margin: 0; border-top: 1px solid #DADFDD; padding-top: 20px"></p>
+<div data-editing><form data-mail="Custom developer request" style="border-top: 1px solid #DADFDD; padding-top: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 5px"><label for="n" style="font-size: 17px; font-weight: 600">Your name</label><input id="n" name="name" type="text" required autocomplete="name" style="font: inherit; box-sizing: border-box; width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid #7B858A; border-radius: 6px; background: #FFFFFF; color: #1D2225"></div>
+<div style="display: flex; flex-direction: column; gap: 5px"><label for="e" style="font-size: 17px; font-weight: 600">Email</label><input id="e" name="email" type="email" required autocomplete="email" style="font: inherit; box-sizing: border-box; width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid #7B858A; border-radius: 6px; background: #FFFFFF; color: #1D2225"></div>
+<button type="submit" style="font: inherit; font-weight: 600; min-height: 50px; border: 0; border-radius: 6px; background: #1E5C43; color: #FFFFFF; cursor: pointer">Request this developer</button>
+<p style="margin: 0; font-size: 16px; color: #535C62">Asking is free. You pay only after you approve the quote.</p></form></div>
+<div data-sent hidden><p role="status" style="margin: 0; padding: 18px; border-radius: 8px; background: #E4EEE9; font-weight: 600">Your email is ready. Press send in your email app, and we will reply with a match and a quote.</p></div>
+</div>
+</aside>
+</div>
+
+<footer style="background: #1A1E21; color: #D5DADC; font-size: 17px">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px 48px; display: flex; flex-wrap: wrap; gap: 40px 56px">
+<div style="flex: 2 1 280px; min-width: 0">
+<img src="assets/img/logo.png" alt="DevSphere" style="display: block; width: 172px; height: 144px">
+<p style="margin: 20px 0 0; max-width: 22em">Choose a developer, or put together the skills you need, and hire through one team in Sri Lanka.</p>
+</div>
+<div style="flex: 1 1 170px; display: flex; flex-direction: column; align-items: flex-start"><h2 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #2F7D5B; font-size: 17px; font-weight: 700; color: #FFFFFF">Pages</h2>
+<a href="index.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Home</a>
+<a href="agents.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Developer Agents</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Customize</a>
+<a href="work.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Our Work</a>
+<a href="contact.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Contact</a>
+</div>
+<div style="flex: 1 1 170px; display: flex; flex-direction: column; align-items: flex-start"><h2 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #2F7D5B; font-size: 17px; font-weight: 700; color: #FFFFFF">What we build</h2>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Websites</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Mobile apps</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Web applications</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Testing and QA</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">IT support</a>
+</div>
+<div style="flex: 1 1 170px; display: flex; flex-direction: column; align-items: flex-start"><h2 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #2F7D5B; font-size: 17px; font-weight: 700; color: #FFFFFF">Contact</h2>
+<a href="mailto:sandarulakshitha87@gmail.com" style="color: #D5DADC; text-decoration: none; padding: 5px 0">sandarulakshitha87@gmail.com</a>
+<a href="tel:+94743129421" style="color: #D5DADC; text-decoration: none; padding: 5px 0">+94 74 312 9421</a>
+<span style="padding: 5px 0">Galle, Sri Lanka</span></div>
+</div>
+<div style="background: #1E5C43; color: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 16px"><span>© 2026 DevSphere</span><span>W.A. Sandaru Lakshitha</span></div></div>
+</footer>
+</div>
+</body>
+</html>

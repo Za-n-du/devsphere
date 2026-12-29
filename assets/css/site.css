@@ -1,0 +1,13 @@
+body{margin:0;background:#FFFFFF}
+a{color:#1E5C43}
+a:hover{color:#123C2B}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5FB38C;outline-offset:2px}
+[hidden]{display:none!important}
+
+/* buttons that can be switched on and off */
+.choice{border:1px solid #7B858A;background:#FFFFFF;color:#1D2225;cursor:pointer}
+.choice[aria-pressed="true"]{border-color:#1E5C43;background:#1E5C43;color:#FFFFFF}
+.chip{font:inherit;font-weight:600;min-height:46px;padding:8px 18px;border-radius:6px}
+.tag{font:inherit;font-size:16px;min-height:36px;padding:4px 12px;border:0;border-radius:4px;background:#E4EEE9;color:#17452F;cursor:pointer}
+.skill-row{display:flex;flex-wrap:wrap;gap:10px}
+.skill-title{margin:0 0 10px;font-size:18px;font-weight:600}
