@@ -5,7 +5,7 @@
   try {
     const p = api.ready && /^[0-9a-f-]{36}$/i.test(id) ? await api.developer(id) : null;
     if (!p) throw new Error('not found');
-    const first = p.name.split(/\s+/)[0], work = await api.projects(id);
+    const first = (p.name.split(/\s+/).find((w) => !w.includes(".") && w.length > 1) || p.name), work = await api.projects(id);
     document.title = p.name + ' | DevSphere';
     $('p-photo').replaceWith(portrait(p, 'big-face')); $('p-name').textContent = p.name; $('p-role').textContent = p.role; $('p-place').textContent = p.location;
     $('p-about').textContent = p.bio || first + ' has not written an introduction yet.'; $('p-about').classList.add('keep');
