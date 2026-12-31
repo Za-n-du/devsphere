@@ -53,6 +53,10 @@ window.api = (() => {
     approve: (developer, value) => call('/rest/v1/rpc/set_approved', { method: 'POST', body: { developer, value } }),
     projects: (owner) => call('/rest/v1/projects?select=*&order=created_at.desc' + (owner ? '&owner=eq.' + encodeURIComponent(owner) : '')),
     saveProject: async (id, values) => (await call('/rest/v1/projects' + (id ? '?id=eq.' + id : ''), { method: id ? 'PATCH' : 'POST', headers: one, body: values }))[0],
+    sendMessage: (values) => call('/rest/v1/messages', { method: 'POST', open: true, headers: { Prefer: 'return=minimal' }, body: values }),
+    messages: () => call('/rest/v1/messages?select=*&order=created_at.desc&limit=100'),
+    markMessage: (id, done) => call('/rest/v1/messages?id=eq.' + id, { method: 'PATCH', body: { done } }),
+    removeMessage: (id) => call('/rest/v1/messages?id=eq.' + id, { method: 'DELETE' }),
     removeProject: (id) => call('/rest/v1/projects?id=eq.' + id, { method: 'DELETE' }),
     async upload(blob, kind) { const path = session.user.id + '/' + kind + '-' + Date.now().toString(36) + (blob.type === 'image/webp' ? '.webp' : '.jpg'); await call('/storage/v1/object/media/' + path, { method: 'POST', body: blob, headers: { 'cache-control': 'max-age=31536000' } }); return path; },
     removeFile: (path) => (path ? call('/storage/v1/object/media', { method: 'DELETE', body: { prefixes: [path] } }).catch(() => {}) : undefined)

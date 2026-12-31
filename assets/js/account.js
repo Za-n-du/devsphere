@@ -35,8 +35,8 @@ async function dashboard() {
   if (!me) { await api.signOut(); enter('in'); return; }
   show('dashboard'); header();
   const f = $('profile-form').elements; for (const k of ['name', 'role', 'location', 'bio']) f[k].value = me[k]; f.skills.value = me.skills.join(', '); picks($('kinds'), me.kinds);
-  $('admin').hidden = !me.is_admin;
-  await Promise.all([work(), me.is_admin && team()]);
+  $('admin').hidden = $('inbox').hidden = !me.is_admin;
+  await Promise.all([work(), me.is_admin && team(), me.is_admin && inbox()]);
 }
 function header() {
   $('hello').textContent = me.name; $('my-face').replaceChildren(portrait(me, 'face'));
@@ -51,11 +51,12 @@ async function work() {
   $('no-projects').hidden = mine.length > 0;
 }
 /* the first press asks, the second deletes */
-function remove(p) {
-  const b = make('button', { type: 'button', className: 'small', 'aria-label': 'Delete ' + p.title }, 'Delete'); let sure = false;
+const remove = (p) => deleter(p.title, $('work-note'), async () => { await api.removeProject(p.id); await api.removeFile(p.image); if (editing && editing.id === p.id) edit(null); await work(); });
+function deleter(title, note, act) {
+  const b = make('button', { type: 'button', className: 'small', 'aria-label': 'Delete ' + title }, 'Delete'); let sure = false;
   b.onclick = async () => {
-    if (!sure) { sure = true; b.textContent = 'Really delete?'; b.setAttribute('aria-label', 'Really delete ' + p.title + '?'); setTimeout(() => { sure = false; b.textContent = 'Delete'; b.setAttribute('aria-label', 'Delete ' + p.title); }, 4000); return; }
-    b.disabled = true; try { await api.removeProject(p.id); await api.removeFile(p.image); if (editing && editing.id === p.id) edit(null); await work(); } catch (e) { b.disabled = false; say($('work-note'), explain(e), true); }
+    if (!sure) { sure = true; b.textContent = 'Really delete?'; b.setAttribute('aria-label', 'Really delete ' + title + '?'); setTimeout(() => { sure = false; b.textContent = 'Delete'; b.setAttribute('aria-label', 'Delete ' + title); }, 4000); return; }
+    b.disabled = true; try { await act(); } catch (e) { b.disabled = false; say(note, explain(e), true); }
   };
   return b;
 }
@@ -64,6 +65,15 @@ function edit(p) {
   if (p) { f.title.value = p.title; f.client.value = p.client; f.summary.value = p.summary; f.skills.value = p.skills.join(', '); f.link.value = p.link || ''; }
   $('project-title').textContent = p ? 'Edit project' : 'Add a project'; form.querySelector('[type=submit]').textContent = p ? 'Save project' : 'Add project'; $('cancel').hidden = !p;
   if (p) { form.scrollIntoView({ block: 'start' }); f.title.focus({ preventScroll: true }); }
+}
+async function inbox() {
+  const all = await api.messages(), note = $('inbox-note');
+  $('messages').replaceChildren(...all.map((m) => make('li', { className: m.done ? 'done' : '' }, make('div', { className: 'grow' },
+    make('b', {}, m.name), ' ', make('a', { href: 'mailto:' + encodeURIComponent(m.email).replace('%40', '@') + '?subject=' + encodeURIComponent('Re: ' + m.subject) }, m.email), make('br'),
+    make('span', { className: 'soft' }, new Date(m.created_at).toLocaleString() + ', ' + m.subject), make('p', { className: 'keep' }, m.body)),
+    make('button', { type: 'button', className: 'small', 'aria-label': (m.done ? 'Mark as new: ' : 'Mark as done: ') + m.name, onclick: async () => { try { await api.markMessage(m.id, !m.done); await inbox(); } catch (e) { say(note, explain(e), true); } } }, m.done ? 'Mark as new' : 'Mark as done'),
+    deleter('message from ' + m.name, note, async () => { await api.removeMessage(m.id); await inbox(); }))));
+  $('no-inbox').hidden = all.length > 0;
 }
 async function team() {
   const all = (await api.everyone()).filter((d) => d.id !== me.id).sort((a, b) => a.approved - b.approved);

@@ -1,4 +1,5 @@
-/* Forms are sent to TO through FormSubmit. If that fails, the visitor can use their email app or copy the message. */
+/* Each message is saved in the database, where the admin reads it, and emailed to TO through FormSubmit.
+   If both fail, the visitor can use their email app or copy the message. */
 const TO = 'sandarulakshitha87@gmail.com', SEND = 'https://formsubmit.co/ajax/' + TO;
 document.querySelectorAll('form[data-mail]').forEach((form) => {
   const editing = form.closest('[data-editing]'), sent = editing.parentElement.querySelector('[data-sent]'), submit = form.querySelector('[type=submit]'), label = submit.textContent;
@@ -13,10 +14,12 @@ document.querySelectorAll('form[data-mail]').forEach((form) => {
     message = Object.entries(details).map(([k, v]) => k[0].toUpperCase() + k.slice(1) + ': ' + v).join('\r\n');
     submit.disabled = true; submit.textContent = 'Sending';
     let ok = Boolean(_honey);
-    if (!ok) try {
-      const res = await fetch(SEND, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...details, _subject: subject, _template: 'table' }) });
-      ok = res.ok && String((await res.json()).success) === 'true';
-    } catch (err) { ok = false; }
+    if (!ok) {
+      const saved = window.api && api.ready ? api.sendMessage({ name: String(fields.name).trim(), email: String(fields.email).trim(), subject: form.dataset.mail.slice(0, 200), body: message.slice(0, 6000) }).then(() => true, () => false) : false;
+      const mailed = fetch(SEND, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...details, _subject: subject, _template: 'table' }), signal: AbortSignal.timeout(12000) })
+        .then(async (res) => res.ok && String((await res.json()).success) === 'true').catch(() => false);
+      ok = (await saved) || (await mailed);
+    }
     submit.disabled = false; submit.textContent = label;
     open.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message); copy.textContent = 'Copy message';
     done.hidden = !ok; failed.hidden = ok; editing.hidden = true; sent.hidden = false;

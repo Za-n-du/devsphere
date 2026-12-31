@@ -26,15 +26,14 @@ python3 -m http.server 8000
 
 Scripts are in `assets/js`, shared styles in `assets/css/site.css` and images in `assets/img`. The header and footer are repeated in every page, so change them in all six.
 
-## Turn on developer accounts
+## Developer accounts and messages
 
-1. Create a free project at supabase.com.
-2. In SQL Editor, run `supabase/schema.sql`.
-3. In Authentication > Sign In / Providers > Email, turn off Confirm email. (Or keep it on and set up custom SMTP, which password reset emails also need.)
-4. Put the project URL and publishable key in `assets/js/config.js`. Never use a secret key there.
-5. Create your own account on `account.html`, then run `supabase/make-admin.sql`.
+The site uses the Supabase project `devsphere`. Its address and publishable key are in `assets/js/config.js`; never put a secret key there. To build the database again elsewhere, run `supabase/schema.sql`, then `supabase/messages.sql`.
 
-New developers stay hidden until the admin approves them. After that, their profile edits and projects appear on the website at once.
+- In Supabase, Authentication > Sign In / Providers > Email: turn off Confirm email, or keep it on and set up custom SMTP. Password reset emails need custom SMTP too.
+- The owner creates an account on `account.html`, then runs `supabase/make-admin.sql` once.
+- New developers stay hidden until the admin approves them. After that, their profile edits and projects appear at once.
+- Messages from the forms are saved in the `messages` table, shown to the admin on `account.html`, and emailed through FormSubmit.
 
 ## Before launch
 
