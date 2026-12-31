@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/api.js" defer></script>
 <script src="assets/js/customize.js" defer></script>
 <script src="assets/js/forms.js" defer></script>
 </head>
@@ -57,7 +59,7 @@
 <div style="background: #23282C; color: #FFFFFF; padding: 26px 28px"><p style="margin: 0; color: #8CCBAB; font-weight: 600">Your developer</p><h2 style="font-family: 'Montserrat', sans-serif; margin: 6px 0 0; font-weight: 700; font-size: 24px; line-height: 1.25" id="role"></h2><p style="margin: 8px 0 0; color: #D5DADC" id="terms"></p></div>
 <div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 20px">
 <div><h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 600" id="skill-count"></h3><div id="picked" style="display: flex; flex-wrap: wrap; gap: 6px"></div></div>
-<div id="match" style="border-top: 1px solid #DADFDD; padding-top: 20px; display: flex; gap: 16px; align-items: center"><img src="assets/img/sandaru.jpg" alt="Portrait of W.A. Sandaru Lakshitha" style="display: block; flex: none; width: 72px; height: 72px; border-radius: 8px; object-fit: cover"><div><p style="margin: 0; font-weight: 600">W.A. Sandaru Lakshitha</p><p style="margin: 0; color: #535C62" id="match-text"></p><a href="profile.html" style="font-weight: 600; display: inline-block; padding: 4px 0">View profile</a></div></div>
+<div id="match" style="border-top: 1px solid #DADFDD; padding-top: 20px; display: flex; gap: 16px; align-items: center"><span id="match-face" style="flex: none"><img src="assets/img/sandaru.jpg" alt="Portrait of W.A. Sandaru Lakshitha" style="display: block; flex: none; width: 72px; height: 72px; border-radius: 8px; object-fit: cover"></span><div><p id="match-name" style="margin: 0; font-weight: 600">W.A. Sandaru Lakshitha</p><p style="margin: 0; color: #535C62" id="match-text"></p><a id="match-link" href="profile.html" style="font-weight: 600; display: inline-block; padding: 4px 0">View profile</a></div></div>
 <p id="no-match" hidden style="margin: 0; border-top: 1px solid #DADFDD; padding-top: 20px"></p>
 <div data-editing><form data-mail="Custom developer request" style="border-top: 1px solid #DADFDD; padding-top: 20px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 5px"><label for="n" style="font-size: 17px; font-weight: 600">Your name</label><input id="n" name="name" type="text" required autocomplete="name" style="font: inherit; box-sizing: border-box; width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid #7B858A; border-radius: 6px; background: #FFFFFF; color: #1D2225"></div>
@@ -66,10 +68,13 @@
 <p style="margin: 0; font-size: 16px; color: #535C62">Asking is free. You pay only after you approve the quote.</p></form></div>
 <div data-sent hidden>
 <div role="status" style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
-<h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 22px; line-height: 1.25">Your message is ready</h2>
-<p style="margin: 0">Send it from your email app. If the app did not open, copy the message and email it to <a href="mailto:sandarulakshitha87@gmail.com" style="overflow-wrap: anywhere">sandarulakshitha87@gmail.com</a>.</p>
+<div data-done><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 22px; line-height: 1.25">Message sent</h2><p style="margin: 10px 0 14px">Thank you. We will read it and reply by email.</p><button type="button" data-again class="plain">Send another message</button></div>
+<div data-failed hidden style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 22px; line-height: 1.25">Your message was not sent</h2>
+<p style="margin: 0">Send it from your email app, or copy it and email it to <a href="mailto:sandarulakshitha87@gmail.com" style="overflow-wrap: anywhere">sandarulakshitha87@gmail.com</a>.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><a data-open href="mailto:sandarulakshitha87@gmail.com" class="action main">Open email app</a><button type="button" data-copy class="action">Copy message</button></div>
 <button type="button" data-again class="plain">Edit the message</button>
+</div>
 </div>
 </div>
 </div>
@@ -88,6 +93,7 @@
 <a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Customize</a>
 <a href="work.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Our Work</a>
 <a href="contact.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Contact</a>
+<a href="account.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Developer sign in</a>
 </div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; align-items: flex-start"><h2 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #2F7D5B; font-size: 17px; font-weight: 700; color: #FFFFFF">What we build</h2>
 <a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Websites</a>

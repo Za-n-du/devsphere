@@ -9,7 +9,8 @@ const JOBS = {
   data: ['Database', 'database', ['MySQL', 'Firebase', 'PostgreSQL']],
   support: ['IT support', 'IT support', ['Troubleshooting', 'Maintenance']]
 };
-const SANDARU = ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WordPress', 'Elementor', 'Flutter', 'Dart', 'Firebase', 'MySQL', 'Manual testing', 'Bug tracking', 'Troubleshooting', 'Maintenance'];
+/* the owner is built in; approved developers join from the database */
+const TEAM = [{ name: 'W.A. Sandaru Lakshitha', href: 'profile.html', skills: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WordPress', 'Elementor', 'Flutter', 'Dart', 'Firebase', 'MySQL', 'Manual testing', 'Bug tracking', 'Troubleshooting', 'Maintenance'] }];
 const $ = (id) => document.getElementById(id);
 const state = { jobs: ['web', 'app'], skills: ['Next.js', 'React', 'Flutter', 'Dart'], level: 'Mid-level', time: 'One project' };
 
@@ -54,7 +55,8 @@ function render() {
 
   const names = jobs.map((j) => JOBS[j][1]);
   const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
-  const n = skills.length, hit = skills.filter((k) => SANDARU.includes(k)).length, fits = n > 0 && hit / n >= 0.5;
+  const n = skills.length, score = (d) => skills.filter((k) => d.skills.some((s) => s.toLowerCase() === k.toLowerCase())).length;
+  const best = TEAM.reduce((a, b) => (score(b) > score(a) ? b : a)), hit = score(best), fits = n > 0 && hit / n >= 0.5;
   $('role').textContent = list ? list[0].toUpperCase() + list.slice(1) + ' developer' : 'Choose some work to begin';
   $('terms').textContent = level + ', ' + time.toLowerCase();
   $('skill-count').textContent = n === 1 ? '1 skill' : n + ' skills';
@@ -64,6 +66,7 @@ function render() {
     return b;
   }));
   $('match').hidden = !fits; $('no-match').hidden = fits;
+  $('match-name').textContent = best.name; $('match-link').href = best.href; if (best.face !== shown) $('match-face').replaceChildren(shown = best.face);
   $('match-text').textContent = hit === n ? 'Covers every skill you chose' : 'Covers ' + hit + ' of your ' + n + ' skills';
   $('no-match').textContent = n ? 'Nobody on our team page covers this mix yet. Send it and we will look for someone who does.' : 'Add a few skills to see who fits.';
   if (focus) { const again = [...document.querySelectorAll('[data-key]')].find((b) => b.dataset.key === focus); if (again) again.focus(); }
@@ -76,4 +79,10 @@ $('add-skill').addEventListener('submit', (e) => {
 });
 /* forms.js adds this to the email */
 window.requestDetails = () => ({ Developer: $('role').textContent, Skills: state.skills.join(', '), Experience: state.level, Time: state.time });
+TEAM[0].face = $('match-face').firstElementChild; let shown = TEAM[0].face;
 render();
+if (api.ready) api.team().then((people) => {
+  if (people.some((p) => p.is_admin)) TEAM.shift();
+  TEAM.push(...people.map((p) => ({ name: p.name, href: 'profile.html?id=' + p.id, skills: p.skills, face: portrait(p, 'match-photo') })));
+  render();
+}).catch((e) => console.warn('Developers did not load:', e.message));

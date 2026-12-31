@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/api.js" defer></script>
 <script src="assets/js/agents.js" defer></script>
 </head>
 <body>
@@ -43,38 +45,16 @@
 <button type="button" class="choice" data-filter="design" aria-pressed="false" style="font: inherit; font-size: 17px; font-weight: 600; min-height: 44px; padding: 7px 16px; border-radius: 6px; cursor: pointer">Design</button>
 <button type="button" class="choice" data-filter="qa" aria-pressed="false" style="font: inherit; font-size: 17px; font-weight: 600; min-height: 44px; padding: 7px 16px; border-radius: 6px; cursor: pointer">Testing</button>
 </div>
-<div style="border-bottom: 1px solid #DADFDD">
-<article data-kinds="web mobile qa" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 22px 0; border-top: 1px solid #DADFDD">
+<div id="agent-list" style="border-bottom: 1px solid #DADFDD">
+<article data-builtin data-kinds="web mobile qa" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 22px 0; border-top: 1px solid #DADFDD">
 <img src="assets/img/sandaru.jpg" alt="Portrait of W.A. Sandaru Lakshitha" style="display: block; flex: none; width: 96px; height: 96px; border-radius: 8px; object-fit: cover">
 <div style="flex: 1 1 260px; min-width: 0"><h2 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.3">W.A. Sandaru Lakshitha</h2><p style="margin: 2px 0 0; color: #535C62">Software engineer</p></div>
 <p style="flex: 1 1 280px; margin: 0">Next.js, React, Flutter, WordPress, QA testing</p>
 <div style="flex: 0 0 150px; text-align: right"><a href="profile.html" style="display: inline-block; box-sizing: border-box; text-decoration: none; text-align: center; font-weight: 600; padding: 13px 22px; border-radius: 6px; background: #1E5C43; color: #FFFFFF">View profile</a></div>
 </article>
-<article data-kinds="mobile" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 22px 0; border-top: 1px solid #DADFDD">
-<div data-picture-slot style="flex: none; width: 96px; height: 96px; border-radius: 8px; overflow: hidden; background: #E4EEE9; color: #35604D; font-size: 15px; display: flex; align-items: center; justify-content: center">Photo</div>
-<div style="flex: 1 1 260px; min-width: 0"><h2 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.3">Developer name</h2><p style="margin: 2px 0 0; color: #535C62">Mobile app developer</p></div>
-<p style="flex: 1 1 280px; margin: 0">Flutter, Swift, Firebase</p>
-<div style="flex: 0 0 150px; text-align: right"><span style="color: #535C62">Profile to come</span></div>
-</article>
-<article data-kinds="store" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 22px 0; border-top: 1px solid #DADFDD">
-<div data-picture-slot style="flex: none; width: 96px; height: 96px; border-radius: 8px; overflow: hidden; background: #E4EEE9; color: #35604D; font-size: 15px; display: flex; align-items: center; justify-content: center">Photo</div>
-<div style="flex: 1 1 260px; min-width: 0"><h2 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.3">Developer name</h2><p style="margin: 2px 0 0; color: #535C62">Online store developer</p></div>
-<p style="flex: 1 1 280px; margin: 0">Shopify, WooCommerce, Liquid</p>
-<div style="flex: 0 0 150px; text-align: right"><span style="color: #535C62">Profile to come</span></div>
-</article>
-<article data-kinds="design web" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 22px 0; border-top: 1px solid #DADFDD">
-<div data-picture-slot style="flex: none; width: 96px; height: 96px; border-radius: 8px; overflow: hidden; background: #E4EEE9; color: #35604D; font-size: 15px; display: flex; align-items: center; justify-content: center">Photo</div>
-<div style="flex: 1 1 260px; min-width: 0"><h2 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.3">Developer name</h2><p style="margin: 2px 0 0; color: #535C62">UI designer and front end</p></div>
-<p style="flex: 1 1 280px; margin: 0">Figma, React, Tailwind CSS</p>
-<div style="flex: 0 0 150px; text-align: right"><span style="color: #535C62">Profile to come</span></div>
-</article>
-<article data-kinds="qa" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 22px 0; border-top: 1px solid #DADFDD">
-<div data-picture-slot style="flex: none; width: 96px; height: 96px; border-radius: 8px; overflow: hidden; background: #E4EEE9; color: #35604D; font-size: 15px; display: flex; align-items: center; justify-content: center">Photo</div>
-<div style="flex: 1 1 260px; min-width: 0"><h2 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.3">Developer name</h2><p style="margin: 2px 0 0; color: #535C62">QA tester</p></div>
-<p style="flex: 1 1 280px; margin: 0">Manual testing, automated tests</p>
-<div style="flex: 0 0 150px; text-align: right"><span style="color: #535C62">Profile to come</span></div>
-</article>
 </div>
+<p id="no-agents" hidden style="margin: 24px 0 0">No developer here does this work yet. <a href="customize.html">Tell us the skills you need</a> and we will look for someone.</p>
+<p id="join" hidden style="margin: 28px 0 0">Are you a developer? <a href="account.html#join" style="font-weight: 600">Create your profile</a></p>
 </section>
 <section style="background: #F4F6F5; border-top: 1px solid #DADFDD">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px">
@@ -107,6 +87,7 @@
 <a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Customize</a>
 <a href="work.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Our Work</a>
 <a href="contact.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Contact</a>
+<a href="account.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Developer sign in</a>
 </div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; align-items: flex-start"><h2 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #2F7D5B; font-size: 17px; font-weight: 700; color: #FFFFFF">What we build</h2>
 <a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Websites</a>

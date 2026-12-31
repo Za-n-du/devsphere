@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
+<script>if (new URLSearchParams(location.search).get('id')) document.documentElement.classList.add('loading');</script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/profile.js" defer></script>
 <script src="assets/js/forms.js" defer></script>
 </head>
 <body>
@@ -26,19 +30,20 @@
 </nav>
 </div>
 </header>
+<div data-profile>
 
 <section style="background: #23282C; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 44px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px">
-<img src="assets/img/sandaru.jpg" alt="Portrait of W.A. Sandaru Lakshitha" style="display: block; flex: none; width: 200px; height: 200px; border-radius: 8px; object-fit: cover">
-<div style="flex: 1 1 420px; min-width: 0"><h1 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -0.025em">W.A. Sandaru Lakshitha</h1><p style="margin: 8px 0 0; font-size: 22px">Software engineer</p><p style="margin: 12px 0 0; color: #D5DADC">Galle, Sri Lanka (UTC+5:30)</p></div>
+<img id="p-photo" src="assets/img/sandaru.jpg" alt="Portrait of W.A. Sandaru Lakshitha" style="display: block; flex: none; width: 200px; height: 200px; border-radius: 8px; object-fit: cover">
+<div style="flex: 1 1 420px; min-width: 0"><h1 id="p-name" style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -0.025em">W.A. Sandaru Lakshitha</h1><p id="p-role" style="margin: 8px 0 0; font-size: 22px">Software engineer</p><p id="p-place" style="margin: 12px 0 0; color: #D5DADC">Galle, Sri Lanka (UTC+5:30)</p></div>
 <a href="#hire" style="display: inline-block; box-sizing: border-box; text-decoration: none; text-align: center; font-weight: 600; padding: 13px 22px; border-radius: 6px; background: #1E5C43; color: #FFFFFF; background: #2F7D5B">Request a quote</a>
 </div>
 </section>
 <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 56px 32px 80px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 64px">
 <main style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
-<section><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 28px">About</h2><p style="margin: 14px 0 0; max-width: 36em; font-size: 19px">I build business websites and mobile apps, from the design files through to the finished product. I work mostly in Next.js and Flutter, build WordPress sites that owners can edit themselves, and test what I ship.</p></section>
-<section><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 28px; padding-bottom: 18px">Skills</h2>
-<dl style="margin: 0; border-bottom: 1px solid #DADFDD">
+<section><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 28px">About</h2><p id="p-about" style="margin: 14px 0 0; max-width: 36em; font-size: 19px">I build business websites and mobile apps, from the design files through to the finished product. I work mostly in Next.js and Flutter, build WordPress sites that owners can edit themselves, and test what I ship.</p></section>
+<section id="p-skills-box"><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 28px; padding-bottom: 18px">Skills</h2>
+<dl id="p-skills" style="margin: 0; border-bottom: 1px solid #DADFDD">
 <div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 13px 0; border-top: 1px solid #DADFDD"><dt style="flex: 0 0 150px; font-weight: 600">Web</dt><dd style="flex: 1 1 260px; margin: 0">Next.js, React, TypeScript, Tailwind CSS</dd></div>
 <div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 13px 0; border-top: 1px solid #DADFDD"><dt style="flex: 0 0 150px; font-weight: 600">Mobile</dt><dd style="flex: 1 1 260px; margin: 0">Flutter, Dart</dd></div>
 <div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 13px 0; border-top: 1px solid #DADFDD"><dt style="flex: 0 0 150px; font-weight: 600">WordPress</dt><dd style="flex: 1 1 260px; margin: 0">Elementor, custom theme packages</dd></div>
@@ -46,14 +51,14 @@
 <div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 13px 0; border-top: 1px solid #DADFDD"><dt style="flex: 0 0 150px; font-weight: 600">QA</dt><dd style="flex: 1 1 260px; margin: 0">Manual testing, bug tracking</dd></div>
 <div style="display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 13px 0; border-top: 1px solid #DADFDD"><dt style="flex: 0 0 150px; font-weight: 600">IT support</dt><dd style="flex: 1 1 260px; margin: 0">Troubleshooting, maintenance</dd></div>
 </dl></section>
-<section><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 28px; padding-bottom: 18px">Selected work</h2>
+<section id="p-work-box"><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 32px; line-height: 1.18; letter-spacing: -0.015em; font-size: 28px; padding-bottom: 18px">Selected work</h2><div id="p-work">
 <article style="display: flex; flex-wrap: wrap; gap: 20px 28px; padding: 24px 0; border-top: 1px solid #DADFDD"><div style="flex: 1 1 200px; max-width: 260px"><svg viewBox="0 0 280 176" aria-hidden="true" style="display: block; width: 100%; height: auto; border-radius: 8px"><rect x="0" y="0" width="280" height="176" rx="0" fill="#1A1E21"></rect><rect x="24" y="20" width="44" height="8" rx="3" fill="#FFFFFF"></rect><rect x="172" y="21" width="20" height="6" rx="3" fill="#89939A"></rect><rect x="202" y="21" width="20" height="6" rx="3" fill="#89939A"></rect><rect x="232" y="21" width="20" height="6" rx="3" fill="#89939A"></rect><rect x="24" y="66" width="132" height="14" rx="3" fill="#FFFFFF"></rect><rect x="24" y="88" width="96" height="14" rx="3" fill="#FFFFFF"></rect><rect x="24" y="118" width="64" height="18" rx="3" fill="#D9693A"></rect><rect x="176" y="52" width="80" height="96" rx="3" fill="#434B51"></rect><circle cx="266" cy="70" r="3" fill="#FFFFFF"></circle><circle cx="266" cy="84" r="3" fill="#6B757C"></circle><circle cx="266" cy="98" r="3" fill="#6B757C"></circle><circle cx="266" cy="112" r="3" fill="#6B757C"></circle><circle cx="266" cy="126" r="3" fill="#6B757C"></circle></svg></div><div style="flex: 999 1 300px; min-width: 0"><h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.3">INKO Melbourne</h3><p style="margin: 2px 0 8px; color: #535C62">Tattoo studio in Camberwell, Australia</p><p style="margin: 0; font-weight: 600; color: #1E5C43">WordPress, Elementor</p></div></article><article style="display: flex; flex-wrap: wrap; gap: 20px 28px; padding: 24px 0; border-top: 1px solid #DADFDD"><div style="flex: 1 1 200px; max-width: 260px"><svg viewBox="0 0 280 176" aria-hidden="true" style="display: block; width: 100%; height: auto; border-radius: 8px"><rect x="0" y="0" width="280" height="176" rx="0" fill="#E3E7E8"></rect><rect x="120" y="18" width="136" height="128" rx="6" fill="#B9C1C4"></rect><rect x="72" y="30" width="136" height="128" rx="6" fill="#8D989D"></rect><rect x="24" y="42" width="136" height="134" rx="6" fill="#FFFFFF"></rect><rect x="36" y="54" width="28" height="7" rx="3" fill="#23282C"></rect><rect x="108" y="55" width="40" height="5" rx="3" fill="#C5CCCE"></rect><rect x="36" y="74" width="92" height="10" rx="3" fill="#23282C"></rect><rect x="36" y="90" width="70" height="10" rx="3" fill="#23282C"></rect><rect x="36" y="112" width="34" height="14" rx="3" fill="#23282C"></rect><rect x="36" y="138" width="32" height="28" rx="3" fill="#E3E7E8"></rect><rect x="74" y="138" width="32" height="28" rx="3" fill="#E3E7E8"></rect><rect x="112" y="138" width="32" height="28" rx="3" fill="#E3E7E8"></rect></svg></div><div style="flex: 999 1 300px; min-width: 0"><h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.3">DONCOM</h3><p style="margin: 2px 0 8px; color: #535C62">Multi-page company website</p><p style="margin: 0; font-weight: 600; color: #1E5C43">Next.js, TypeScript, Tailwind CSS</p></div></article><article style="display: flex; flex-wrap: wrap; gap: 20px 28px; padding: 24px 0; border-top: 1px solid #DADFDD"><div style="flex: 1 1 200px; max-width: 260px"><svg viewBox="0 0 280 176" aria-hidden="true" style="display: block; width: 100%; height: auto; border-radius: 8px"><rect x="0" y="0" width="280" height="176" rx="0" fill="#E4EEE9"></rect><rect x="20" y="20" width="240" height="156" rx="6" fill="#FFFFFF"></rect><rect x="20" y="20" width="48" height="156" rx="6" fill="#1E5C43"></rect><rect x="30" y="36" width="28" height="6" rx="3" fill="#8CCBAB"></rect><rect x="30" y="54" width="28" height="6" rx="3" fill="#8CCBAB"></rect><rect x="30" y="72" width="28" height="6" rx="3" fill="#8CCBAB"></rect><rect x="30" y="90" width="28" height="6" rx="3" fill="#8CCBAB"></rect><rect x="30" y="108" width="28" height="6" rx="3" fill="#8CCBAB"></rect><rect x="80" y="34" width="50" height="30" rx="3" fill="#EDF2EF"></rect><rect x="138" y="34" width="50" height="30" rx="3" fill="#EDF2EF"></rect><rect x="196" y="34" width="50" height="30" rx="3" fill="#EDF2EF"></rect><rect x="86" y="116" width="12" height="24" rx="3" fill="#A9CDBB"></rect><rect x="106" y="102" width="12" height="38" rx="3" fill="#A9CDBB"></rect><rect x="126" y="110" width="12" height="30" rx="3" fill="#A9CDBB"></rect><rect x="146" y="94" width="12" height="46" rx="3" fill="#A9CDBB"></rect><rect x="166" y="100" width="12" height="40" rx="3" fill="#A9CDBB"></rect><rect x="186" y="82" width="12" height="58" rx="3" fill="#1E5C43"></rect><rect x="212" y="80" width="38" height="7" rx="3" fill="#D6DFDA"></rect><rect x="212" y="96" width="38" height="7" rx="3" fill="#D6DFDA"></rect><rect x="212" y="112" width="38" height="7" rx="3" fill="#D6DFDA"></rect><rect x="212" y="128" width="38" height="7" rx="3" fill="#D6DFDA"></rect><rect x="212" y="146" width="38" height="14" rx="3" fill="#1E5C43"></rect></svg></div><div style="flex: 999 1 300px; min-width: 0"><h3 style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.3">RetailFlow</h3><p style="margin: 2px 0 8px; color: #535C62">Our own product, in development</p><p style="margin: 0; font-weight: 600; color: #1E5C43">Next.js, TypeScript, Tailwind CSS</p></div></article>
-</section>
+</div></section>
 </main>
 <aside id="hire" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; border: 1px solid #DADFDD; border-radius: 10px; padding: 28px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(26, 30, 33, 0.08)">
 <div data-editing>
 <form data-mail="Quote request for Sandaru" style="display: flex; flex-direction: column; gap: 16px">
-<div><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 24px; line-height: 1.25">Hire Sandaru</h2><p style="margin: 6px 0 0; color: #535C62">Tell us about the project and we will reply with a quote.</p></div>
+<div><h2 id="p-hire" style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 24px; line-height: 1.25">Hire Sandaru</h2><p style="margin: 6px 0 0; color: #535C62">Tell us about the project and we will reply with a quote.</p></div>
 <div style="display: flex; flex-direction: column; gap: 5px"><label for="n" style="font-size: 17px; font-weight: 600">Your name</label><input id="n" name="name" type="text" required autocomplete="name" style="font: inherit; box-sizing: border-box; width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid #7B858A; border-radius: 6px; background: #FFFFFF; color: #1D2225"></div>
 <div style="display: flex; flex-direction: column; gap: 5px"><label for="e" style="font-size: 17px; font-weight: 600">Email</label><input id="e" name="email" type="email" required autocomplete="email" style="font: inherit; box-sizing: border-box; width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid #7B858A; border-radius: 6px; background: #FFFFFF; color: #1D2225"></div>
 <div style="display: flex; flex-direction: column; gap: 5px"><label for="p" style="font-size: 17px; font-weight: 600">What do you need built?</label><textarea id="p" name="project" required rows="4" style="font: inherit; box-sizing: border-box; width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid #7B858A; border-radius: 6px; background: #FFFFFF; color: #1D2225; resize: vertical"></textarea></div>
@@ -64,13 +69,18 @@
 </div>
 <div data-sent hidden>
 <div role="status" style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
-<h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 22px; line-height: 1.25">Your message is ready</h2>
-<p style="margin: 0">Send it from your email app. If the app did not open, copy the message and email it to <a href="mailto:sandarulakshitha87@gmail.com" style="overflow-wrap: anywhere">sandarulakshitha87@gmail.com</a>.</p>
+<div data-done><h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 22px; line-height: 1.25">Message sent</h2><p style="margin: 10px 0 14px">Thank you. We will read it and reply by email.</p><button type="button" data-again class="plain">Send another message</button></div>
+<div data-failed hidden style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<h2 style="font-family: 'Montserrat', sans-serif; margin: 0; font-weight: 700; font-size: 22px; line-height: 1.25">Your message was not sent</h2>
+<p style="margin: 0">Send it from your email app, or copy it and email it to <a href="mailto:sandarulakshitha87@gmail.com" style="overflow-wrap: anywhere">sandarulakshitha87@gmail.com</a>.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><a data-open href="mailto:sandarulakshitha87@gmail.com" class="action main">Open email app</a><button type="button" data-copy class="action">Copy message</button></div>
 <button type="button" data-again class="plain">Edit the message</button>
 </div>
 </div>
+</div>
 </aside>
+</div>
+
 </div>
 
 <footer style="background: #1A1E21; color: #D5DADC; font-size: 17px">
@@ -85,6 +95,7 @@
 <a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Customize</a>
 <a href="work.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Our Work</a>
 <a href="contact.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Contact</a>
+<a href="account.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Developer sign in</a>
 </div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column; align-items: flex-start"><h2 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #2F7D5B; font-size: 17px; font-weight: 700; color: #FFFFFF">What we build</h2>
 <a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Websites</a>

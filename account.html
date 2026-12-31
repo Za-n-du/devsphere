@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer account | DevSphere</title>
+<meta name="description" content="DevSphere developers sign in here to edit their profile and add projects.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/img/mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/account.js" defer></script>
+</head>
+<body>
+<div style="font-family: 'Source Sans 3', system-ui, sans-serif; color: #1D2225; background: #FFFFFF; font-size: 18px; line-height: 1.5">
+
+<header style="background: #1A1E21">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 32px">
+<a href="index.html" aria-label="DevSphere home" style="display: flex; align-items: center; gap: 12px; padding-bottom: 13px; text-decoration: none"><img src="assets/img/mark.png" alt="" style="width: 48px; height: 45px"><span style="font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 23px; letter-spacing: -0.02em; color: #FFFFFF">Dev<span style="color: #27DCFF">Sphere</span></span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 4px; font-size: 17px; font-weight: 600">
+<a href="index.html" style="color: #D5DADC; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent">Home</a>
+<a href="agents.html" style="color: #D5DADC; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent">Developer Agents</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent">Customize</a>
+<a href="work.html" style="color: #D5DADC; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent">Our Work</a>
+<a href="contact.html" style="color: #D5DADC; text-decoration: none; padding: 13px clamp(11px, 1.5vw, 20px) 15px; border-top: 3px solid transparent; border-radius: 6px 6px 0 0; background: transparent">Contact</a>
+</nav>
+</div>
+</header>
+<main class="account">
+<h1>Developer account</h1>
+<section id="no-setup" hidden><p>Developer accounts are not open yet. <a href="contact.html">Contact us</a> to join.</p></section>
+<section id="enter" class="box narrow" hidden>
+<div class="tabs"><button id="tab-in" type="button" class="choice chip" aria-pressed="true">Sign in</button><button id="tab-up" type="button" class="choice chip" aria-pressed="false">Create account</button></div>
+<form id="sign-in" class="fields"><label for="in-email">Email</label><input id="in-email" name="email" type="email" required autocomplete="username"><label for="in-pass">Password</label><input id="in-pass" name="password" type="password" required autocomplete="current-password">
+<button type="submit" class="button">Sign in</button><p class="note" role="status" hidden></p><button id="forgot" type="button" class="plain">I forgot my password</button></form>
+<form id="sign-up" class="fields" hidden><label for="up-name">Your name</label><input id="up-name" name="name" type="text" required maxlength="80" autocomplete="name"><small>Customers see this on your profile.</small><label for="up-email">Email</label><input id="up-email" name="email" type="email" required autocomplete="username"><small>Customers do not see this.</small><label for="up-pass">Password</label><input id="up-pass" name="password" type="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small>
+<button type="submit" class="button">Create account</button><p class="note" role="status" hidden></p></form>
+</section>
+<form id="new-password" class="fields box narrow" hidden><h2>Choose a new password</h2><label for="np">New password</label><input id="np" name="password" type="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small><button type="submit" class="button">Save password</button><p class="note" role="status" hidden></p></form>
+<div id="dashboard" hidden>
+<div class="top"><span id="my-face"></span><div class="grow"><h2 id="hello"></h2><p id="state" class="state"></p><a id="my-page" href="profile.html">View my profile</a></div><button id="sign-out" type="button" class="small">Sign out</button></div>
+<section id="admin" class="box" hidden><h2>Developers</h2><p class="soft">Only approved developers appear on the website.</p><p id="no-team" class="soft">No other developer has joined yet.</p><ul id="team" class="rows"></ul><p id="team-note" class="note" role="status" hidden></p></section>
+<div class="two">
+<form id="profile-form" class="fields box"><h2>Your profile</h2><label for="f-name">Name</label><input id="f-name" name="name" type="text" required maxlength="80"><label for="f-role">Role</label><input id="f-role" name="role" type="text" maxlength="80" placeholder="Mobile app developer"><label for="f-loc">Location</label><input id="f-loc" name="location" type="text" maxlength="80" placeholder="Galle, Sri Lanka">
+<label for="f-bio">About you</label><textarea id="f-bio" name="bio" rows="5" maxlength="1200"></textarea><label for="f-skills">Skills</label><input id="f-skills" name="skills" type="text" maxlength="800" placeholder="Flutter, Dart, Firebase"><small>Put a comma between skills.</small>
+<fieldset><legend>Type of work</legend><div id="kinds" class="ticks"></div></fieldset><label for="f-photo">Photo</label><input id="f-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small>A clear photo of your face works best.</small>
+<button type="submit" class="button">Save profile</button><p class="note" role="status" hidden></p></form>
+<div class="stackup">
+<section class="box"><h2>Your projects</h2><p id="no-projects" class="soft">You have not added a project yet.</p><ul id="my-projects" class="rows"></ul><p id="work-note" class="note" role="status" hidden></p></section>
+<form id="project-form" class="fields box"><h2 id="project-title">Add a project</h2><label for="w-title">Project name</label><input id="w-title" name="title" type="text" required maxlength="80"><label for="w-client">Client or type</label><input id="w-client" name="client" type="text" maxlength="100" placeholder="Restaurant in Colombo">
+<label for="w-sum">What you built</label><textarea id="w-sum" name="summary" rows="4" maxlength="600"></textarea><label for="w-skills">Skills used</label><input id="w-skills" name="skills" type="text" maxlength="380" placeholder="React, Firebase"><small>Put a comma between skills.</small><label for="w-link">Link</label><input id="w-link" name="link" type="url" maxlength="300" pattern="https?://.+" placeholder="https://"><label for="w-img">Picture</label><input id="w-img" name="image" type="file" accept="image/jpeg,image/png,image/webp"><small>A screenshot of the project.</small>
+<button type="submit" class="button">Add project</button><button id="cancel" type="button" class="plain" hidden>Cancel</button><p class="note" role="status" hidden></p></form>
+</div>
+</div>
+</div>
+</main>
+<footer style="background: #1A1E21; color: #D5DADC; font-size: 17px">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px 48px; display: flex; flex-wrap: wrap; gap: 40px 56px">
+<div style="flex: 2 1 280px; min-width: 0">
+<img src="assets/img/logo.png" alt="DevSphere" style="display: block; width: 172px; height: 144px">
+<p style="margin: 20px 0 0; max-width: 22em">Choose a developer, or put together the skills you need, and hire through one team in Sri Lanka.</p>
+</div>
+<div style="flex: 1 1 170px; display: flex; flex-direction: column; align-items: flex-start"><h2 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #2F7D5B; font-size: 17px; font-weight: 700; color: #FFFFFF">Pages</h2>
+<a href="index.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Home</a>
+<a href="agents.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Developer Agents</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Customize</a>
+<a href="work.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Our Work</a>
+<a href="contact.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Contact</a>
+<a href="account.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Developer sign in</a>
+</div>
+<div style="flex: 1 1 170px; display: flex; flex-direction: column; align-items: flex-start"><h2 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #2F7D5B; font-size: 17px; font-weight: 700; color: #FFFFFF">What we build</h2>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Websites</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Mobile apps</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Web applications</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">Testing and QA</a>
+<a href="customize.html" style="color: #D5DADC; text-decoration: none; padding: 5px 0">IT support</a>
+</div>
+<div style="flex: 1 1 170px; display: flex; flex-direction: column; align-items: flex-start"><h2 style="margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid #2F7D5B; font-size: 17px; font-weight: 700; color: #FFFFFF">Contact</h2>
+<a href="mailto:sandarulakshitha87@gmail.com" style="color: #D5DADC; text-decoration: none; padding: 5px 0">sandarulakshitha87@gmail.com</a>
+<a href="tel:+94743129421" style="color: #D5DADC; text-decoration: none; padding: 5px 0">+94 74 312 9421</a>
+<span style="padding: 5px 0">Galle, Sri Lanka</span></div>
+</div>
+<div style="background: #1E5C43; color: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 14px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; font-size: 16px"><span>© 2026 DevSphere</span><span>W.A. Sandaru Lakshitha</span></div></div>
+</footer>
+</div>
+</body>
+</html>
