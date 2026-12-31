@@ -24,7 +24,7 @@ python3 -m http.server 8000
 | `profile.html` | Profile of W.A. Sandaru Lakshitha, or of any approved developer with `?id=` |
 | `account.html` | Developers sign in, edit their profile and add projects; the admin approves developers |
 
-Scripts are in `assets/js`, shared styles in `assets/css/site.css` and images in `assets/img`. The header and footer are repeated in every page, so change them in all six.
+Scripts are in `assets/js`, shared styles in `assets/css/site.css` and images in `assets/img`. The header and footer are repeated in every page, so change them in every page. After changing a script or stylesheet, raise the `?v=` number after its name in the pages, so browsers fetch the new file.
 
 ## Developer accounts and messages
 
