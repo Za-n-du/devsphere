@@ -9,10 +9,10 @@
 <link rel="icon" type="image/png" href="assets/img/mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
-<script src="assets/js/config.js?v=3" defer></script>
-<script src="assets/js/api.js?v=3" defer></script>
-<script src="assets/js/account.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/css/site.css?v=4">
+<script src="assets/js/config.js?v=4" defer></script>
+<script src="assets/js/api.js?v=4" defer></script>
+<script src="assets/js/account.js?v=4" defer></script>
 </head>
 <body>
 <div style="font-family: 'Source Sans 3', system-ui, sans-serif; color: #1D2225; background: #FFFFFF; font-size: 18px; line-height: 1.5">
@@ -36,16 +36,14 @@
 <div class="tabs"><button id="tab-in" type="button" class="choice chip" aria-pressed="true">Sign in</button><button id="tab-up" type="button" class="choice chip" aria-pressed="false">Create account</button></div>
 <form id="sign-in" class="fields"><label for="in-email">Email</label><input id="in-email" name="email" type="email" required autocomplete="username"><label for="in-pass">Password</label><input id="in-pass" name="password" type="password" required autocomplete="current-password">
 <button type="submit" class="button">Sign in</button><p class="note" role="status" hidden></p><button id="forgot" type="button" class="plain">I forgot my password</button></form>
-<form id="sign-up" class="fields" hidden><label for="up-name">Your name</label><input id="up-name" name="name" type="text" required maxlength="80" autocomplete="name"><small>Customers see this on your profile.</small><label for="up-email">Email</label><input id="up-email" name="email" type="email" required autocomplete="username"><small>Customers do not see this.</small><label for="up-pass">Password</label><input id="up-pass" name="password" type="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small>
+<form id="sign-up" class="fields" hidden><label for="up-name">Your name</label><input id="up-name" name="name" type="text" required maxlength="80" autocomplete="name"><small>Customers see this on your profile.</small><label for="up-phone">Phone or WhatsApp</label><input id="up-phone" name="phone" type="tel" required maxlength="30" pattern="[0-9+\(\) \-]{6,30}" title="Use numbers, spaces and +" autocomplete="tel" placeholder="+94 77 123 4567"><small>Only DevSphere sees this. Customers do not.</small><label for="up-email">Email</label><input id="up-email" name="email" type="email" required autocomplete="username"><small>Customers do not see this.</small><label for="up-pass">Password</label><input id="up-pass" name="password" type="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small>
 <button type="submit" class="button">Create account</button><p class="note" role="status" hidden></p></form>
 </section>
 <form id="new-password" class="fields box narrow" hidden><h2>Choose a new password</h2><label for="np">New password</label><input id="np" name="password" type="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small><button type="submit" class="button">Save password</button><p class="note" role="status" hidden></p></form>
 <div id="dashboard" hidden>
-<div class="top"><span id="my-face"></span><div class="grow"><h2 id="hello"></h2><p id="state" class="state"></p><a id="my-page" href="profile.html">View my profile</a></div><button id="sign-out" type="button" class="small">Sign out</button></div>
-<section id="admin" class="box" hidden><h2>Developers</h2><p class="soft">Only approved developers appear on the website.</p><p id="no-team" class="soft">No other developer has joined yet.</p><ul id="team" class="rows"></ul><p id="team-note" class="note" role="status" hidden></p></section>
-<section id="inbox" class="box" hidden><h2>Messages</h2><p id="no-inbox" class="soft">No messages yet.</p><ul id="messages" class="rows"></ul><p id="inbox-note" class="note" role="status" hidden></p></section>
+<div class="top"><span id="my-face"></span><div class="grow"><h2 id="hello"></h2><p id="state" class="state"></p><a id="my-page" href="profile.html">View my profile</a></div><a id="to-admin" class="action main" href="admin.html" hidden>Admin dashboard</a><button id="sign-out" type="button" class="small">Sign out</button></div>
 <div class="two">
-<form id="profile-form" class="fields box"><h2>Your profile</h2><label for="f-name">Name</label><input id="f-name" name="name" type="text" required maxlength="80"><label for="f-role">Role</label><input id="f-role" name="role" type="text" maxlength="80" placeholder="Mobile app developer"><label for="f-loc">Location</label><input id="f-loc" name="location" type="text" maxlength="80" placeholder="Galle, Sri Lanka">
+<form id="profile-form" class="fields box"><h2>Your profile</h2><label for="f-name">Name</label><input id="f-name" name="name" type="text" required maxlength="80"><label for="f-role">Role</label><input id="f-role" name="role" type="text" maxlength="80" placeholder="Mobile app developer"><label for="f-loc">Location</label><input id="f-loc" name="location" type="text" maxlength="80" placeholder="Galle, Sri Lanka"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel"  maxlength="30" pattern="[0-9+\(\) \-]{6,30}" title="Use numbers, spaces and +" autocomplete="tel" placeholder="+94 77 123 4567"><small>Only DevSphere sees this. Customers do not.</small>
 <label for="f-bio">About you</label><textarea id="f-bio" name="bio" rows="5" maxlength="1200"></textarea><label for="f-skills">Skills</label><input id="f-skills" name="skills" type="text" maxlength="800" placeholder="Flutter, Dart, Firebase"><small>Put a comma between skills.</small>
 <fieldset><legend>Type of work</legend><div id="kinds" class="ticks"></div></fieldset><label for="f-photo">Photo</label><input id="f-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small>A clear photo of your face works best.</small>
 <button type="submit" class="button">Save profile</button><p class="note" role="status" hidden></p></form>

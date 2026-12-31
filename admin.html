@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin dashboard | DevSphere</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/img/mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
+<link rel="stylesheet" href="assets/css/admin.css?v=4">
+<script src="assets/js/config.js?v=4" defer></script>
+<script src="assets/js/api.js?v=4" defer></script>
+<script src="assets/js/admin.js?v=4" defer></script>
+</head>
+<body>
+<p id="wait" role="status">Opening the dashboard</p>
+<div id="shell" hidden>
+<aside>
+<div class="bar"><a class="brand" href="#overview" aria-label="DevSphere admin, overview"><img src="assets/img/mark.png" alt="" width="40" height="37"><span>Dev<i>Sphere</i></span><em>Admin</em></a><a class="bell" href="#notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><b class="count" data-count="notifications" hidden></b></a></div>
+<nav aria-label="Dashboard">
+<a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z"/></svg><span>Overview</span><b class="count" data-count="overview" hidden></b></a>
+<a href="#applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-5M6 3h12v18H6z"/></svg><span>Applications</span><b class="count" data-count="applications" hidden></b></a>
+<a href="#developers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.5 3.5 0 010 6.500M18 14.500c2 .8 3 2.700 3 5.500"/></svg><span>Developers</span><b class="count" data-count="developers" hidden></b></a>
+<a href="#messages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></svg><span>Messages</span><b class="count" data-count="messages" hidden></b></a>
+<a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg><span>Projects</span><b class="count" data-count="projects" hidden></b></a>
+<a href="#notifications" class=wide><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg><span>Notifications</span><b class="count" data-count="notifications" hidden></b></a>
+</nav>
+<div class="links"><a href="account.html#profile">My profile and projects</a><a href="index.html">View website</a><button id="sign-out" type="button">Sign out</button></div>
+</aside>
+<main><h1 id="title" tabindex="-1"></h1><p id="note" class="note" role="status" hidden></p><div id="view"></div></main>
+</div>
+</body>
+</html>

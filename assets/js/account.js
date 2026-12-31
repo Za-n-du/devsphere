@@ -1,6 +1,7 @@
-/* Developer account page: sign in, edit a profile, add projects. An admin also approves developers. */
+/* Developer account page: sign in, edit a profile, add projects. An admin goes on to admin.html. */
 const $ = (id) => document.getElementById(id), KINDS = { web: 'Websites', mobile: 'Mobile apps', store: 'Online stores', design: 'Design', qa: 'Testing' };
 const list = (text) => text.split(',').map((s) => s.trim()).filter((s, i, all) => s && all.findIndex((x) => x.toLowerCase() === s.toLowerCase()) === i);
+const STATES = { pending: 'Your profile is waiting for approval. Fill it in now, and customers will see it once DevSphere approves it.', declined: 'Your application was not accepted. Contact DevSphere if you have a question.', off: 'Your profile is turned off, so customers do not see it. Contact DevSphere to turn it on again.' };
 let me = null, editing = null;
 const show = (id) => ['no-setup', 'enter', 'new-password', 'dashboard'].forEach((x) => { $(x).hidden = x !== id; });
 const say = (el, text, bad) => { el.textContent = text; el.className = 'note' + (bad ? ' bad' : ''); el.hidden = !text; };
@@ -33,14 +34,14 @@ const picks = (box, chosen) => box.replaceChildren(...Object.entries(KINDS).map(
 async function dashboard() {
   me = await api.developer(api.user.id);
   if (!me) { await api.signOut(); enter('in'); return; }
-  show('dashboard'); header();
+  if (me.is_admin && location.hash !== '#profile') { location.replace('admin.html'); return; }
+  show('dashboard'); header(); $('to-admin').hidden = !me.is_admin;
   const f = $('profile-form').elements; for (const k of ['name', 'role', 'location', 'bio']) f[k].value = me[k]; f.skills.value = me.skills.join(', '); picks($('kinds'), me.kinds);
-  $('admin').hidden = $('inbox').hidden = !me.is_admin;
-  await Promise.all([work(), me.is_admin && team(), me.is_admin && inbox()]);
+  const [mine] = await Promise.all([api.details(me.id), work()]); f.phone.value = mine ? mine.phone : '';
 }
 function header() {
   $('hello').textContent = me.name; $('my-face').replaceChildren(portrait(me, 'face'));
-  $('state').textContent = me.approved ? 'Your profile is live on the website.' : 'Your profile is waiting for approval. Fill it in now, and customers will see it once DevSphere approves it.';
+  $('state').textContent = me.approved ? 'Your profile is live on the website.' : STATES[me.status];
   $('state').className = 'state' + (me.approved ? ' live' : ''); $('my-page').hidden = !me.approved; $('my-page').href = 'profile.html?id=' + me.id;
 }
 async function work() {
@@ -66,28 +67,11 @@ function edit(p) {
   $('project-title').textContent = p ? 'Edit project' : 'Add a project'; form.querySelector('[type=submit]').textContent = p ? 'Save project' : 'Add project'; $('cancel').hidden = !p;
   if (p) { form.scrollIntoView({ block: 'start' }); f.title.focus({ preventScroll: true }); }
 }
-async function inbox() {
-  const all = await api.messages(), note = $('inbox-note');
-  $('messages').replaceChildren(...all.map((m) => make('li', { className: m.done ? 'done' : '' }, make('div', { className: 'grow' },
-    make('b', {}, m.name), ' ', make('a', { href: 'mailto:' + encodeURIComponent(m.email).replace('%40', '@') + '?subject=' + encodeURIComponent('Re: ' + m.subject) }, m.email), make('br'),
-    make('span', { className: 'soft' }, new Date(m.created_at).toLocaleString() + ', ' + m.subject), make('p', { className: 'keep' }, m.body)),
-    make('button', { type: 'button', className: 'small', 'aria-label': (m.done ? 'Mark as new: ' : 'Mark as done: ') + m.name, onclick: async () => { try { await api.markMessage(m.id, !m.done); await inbox(); } catch (e) { say(note, explain(e), true); } } }, m.done ? 'Mark as new' : 'Mark as done'),
-    deleter('message from ' + m.name, note, async () => { await api.removeMessage(m.id); await inbox(); }))));
-  $('no-inbox').hidden = all.length > 0;
-}
-async function team() {
-  const all = (await api.everyone()).filter((d) => d.id !== me.id).sort((a, b) => a.approved - b.approved);
-  $('team').replaceChildren(...all.map((d) => make('li', {}, portrait(d, 'thumb'), make('span', { className: 'grow' }, make('a', { href: 'profile.html?id=' + d.id }, d.name), make('br'), d.role || 'No role yet'),
-    make('span', { className: 'soft' }, d.approved ? 'Live' : 'Waiting'),
-    make('button', { type: 'button', className: 'small', 'aria-label': (d.approved ? 'Hide ' : 'Approve ') + d.name, onclick: async (e) => { e.target.disabled = true; try { await api.approve(d.id, !d.approved); await team(); } catch (err) { e.target.disabled = false; say($('team-note'), explain(err), true); } } }, d.approved ? 'Hide' : 'Approve'))));
-  $('no-team').hidden = all.length > 0;
-}
-
 $('tab-in').onclick = () => enter('in'); $('tab-up').onclick = () => enter('up'); $('cancel').onclick = () => edit(null);
 $('sign-out').onclick = async () => { await api.signOut(); me = null; edit(null); enter('in'); };
 wire($('sign-in'), async (f) => { await api.signIn(f.email.value.trim(), f.password.value); $('sign-in').reset(); await dashboard(); });
 wire($('sign-up'), async (f) => {
-  const inside = await api.signUp(f.name.value.trim(), f.email.value.trim(), f.password.value); $('sign-up').reset();
+  const inside = await api.signUp(f.name.value.trim(), f.phone.value.trim(), f.email.value.trim(), f.password.value); $('sign-up').reset();
   if (inside) { await dashboard(); return ''; } return 'Check your email and open the link to finish.';
 });
 wire($('new-password'), async (f) => { await api.setPassword(f.password.value); $('new-password').reset(); await dashboard(); });
@@ -100,6 +84,7 @@ wire($('profile-form'), async (f) => {
   const values = { skills: list(f.skills.value), kinds: [...$('kinds').querySelectorAll(':checked')].map((x) => x.value) }, file = f.photo.files[0], old = me.photo;
   for (const k of ['name', 'role', 'location', 'bio']) values[k] = f[k].value.trim();
   if (file) values.photo = await api.upload(await shrink(file, 900), 'photo');
+  await api.saveDetails(me.id, { phone: f.phone.value.trim() });
   me = await api.saveProfile(me.id, values); f.photo.value = ''; header(); if (file) api.removeFile(old);
   return me.approved ? 'Saved. The website shows your changes now.' : 'Saved.';
 });

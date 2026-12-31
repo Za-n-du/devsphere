@@ -22,18 +22,19 @@ python3 -m http.server 8000
 | `work.html` | Our Work |
 | `contact.html` | Contact |
 | `profile.html` | Profile of W.A. Sandaru Lakshitha, or of any approved developer with `?id=` |
-| `account.html` | Developers sign in, edit their profile and add projects; the admin approves developers |
+| `account.html` | Developers sign in, edit their profile and add projects |
+| `admin.html` | Admin dashboard: applications, developers and contact details, messages, projects, notifications |
 
 Scripts are in `assets/js`, shared styles in `assets/css/site.css` and images in `assets/img`. The header and footer are repeated in every page, so change them in every page. After changing a script or stylesheet, raise the `?v=` number after its name in the pages, so browsers fetch the new file.
 
 ## Developer accounts and messages
 
-The site uses the Supabase project `devsphere`. Its address and publishable key are in `assets/js/config.js`; never put a secret key there. To build the database again elsewhere, run `supabase/schema.sql`, then `supabase/messages.sql`.
+The site uses the Supabase project `devsphere`. Its address and publishable key are in `assets/js/config.js`; never put a secret key there. To build the database again elsewhere, run `supabase/schema.sql`, then `supabase/messages.sql`, then `supabase/admin.sql`.
 
 - In Supabase, Authentication > Sign In / Providers > Email: turn off Confirm email, or keep it on and set up custom SMTP. Password reset emails need custom SMTP too.
-- The owner creates an account on `account.html`, then runs `supabase/make-admin.sql` once.
+- The owner creates an account on `account.html`, then runs `supabase/make-admin.sql` once. An admin who signs in goes to `admin.html`.
 - New developers stay hidden until the admin approves them. After that, their profile edits and projects appear at once.
-- Messages from the forms are saved in the `messages` table, shown to the admin on `account.html`, and emailed through FormSubmit.
+- Messages from the forms are saved in the `messages` table, shown to the admin on `admin.html`, and emailed through FormSubmit.
 
 ## Before launch
 
